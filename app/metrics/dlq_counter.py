@@ -2,20 +2,23 @@
 Dead-Letter Queue (DLQ) Eviction Metric Counter
 Maintains cumulative metric counters for failed or expired background task payloads.
 """
-from typing import Dict, Any
+
+from typing import Any
+
 
 class DLQEvictionCounter:
-    def __init__(self):
-        self._counts: Dict[str, int] = {}
+    def __init__(self) -> None:
+        self._counts: dict[str, int] = {}
 
     def record_eviction(self, reason: str) -> None:
         self._counts[reason] = self._counts.get(reason, 0) + 1
 
-    def get_metrics(self) -> Dict[str, Any]:
+    def get_metrics(self) -> dict[str, Any]:
         return {
             "total_evictions": sum(self._counts.values()),
-            "by_reason": dict(self._counts)
+            "by_reason": dict(self._counts),
         }
+
 
 if __name__ == "__main__":
     c = DLQEvictionCounter()
